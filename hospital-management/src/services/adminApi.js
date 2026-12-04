@@ -6,8 +6,13 @@ export const adminApi = {
   
   // Users
   getUsers: (params) => api.get('/admin/users', { params }),
+  createUser: (data) => api.post('/admin/users', data),
+  updateUser: (id, data) => api.put(`/admin/users/${id}`, data),
   updateUserRole: (id, data) => api.put(`/admin/users/${id}/role`, data),
+  updateUserStatus: (id, data) => api.put(`/admin/users/${id}/status`, data),
+  resetUserPassword: (id) => api.post(`/admin/users/${id}/reset-password`),
   deleteUser: (id) => api.delete(`/admin/users/${id}`),
+  getLogs: (params) => api.get('/admin/logs', { params }),
   
   // Patients
   getPatients: (params) => api.get('/admin/patients', { params }),
