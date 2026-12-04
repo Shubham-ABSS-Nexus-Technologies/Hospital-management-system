@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react'
-import { Search, AlertTriangle, Package, Plus } from 'lucide-react'
+import React, { useState, useEffect, useMemo, useCallback } from 'react'
+import { Search, AlertTriangle, Package, RefreshCw, DollarSign, Pill } from 'lucide-react'
 import { inventoryService } from '../services'
-import './AdminPharmacy.css'
+import { adminApi } from '../services/adminApi'
+import '../styles/adminShared.css'
 
 const AdminPharmacy = () => {
   const [medicines, setMedicines] = useState([])
@@ -10,116 +11,146 @@ const AdminPharmacy = () => {
   const [search, setSearch] = useState('')
   const [showLowStock, setShowLowStock] = useState(false)
 
-  useEffect(() => {
-    fetchStats()
-    fetchMedicines()
-  }, [])
-
-  const fetchStats = async () => {
-    try {
-      const response = await inventoryService.getInventoryStats()
-      setStats(response.data)
-    } catch (error) {
-      console.error('Error fetching stats:', error)
-    }
-  }
-
-  const fetchMedicines = async () => {
+  const fetchData = useCallback(async () => {
     try {
       setLoading(true)
-      // Use medicine service or inventory service
-      setMedicines([])
+      const [statsRes, medsRes] = await Promise.allSettled([
+        inventoryService.getInventoryStats(),
+        adminApi.getMedicines()
+      ])
+      if (statsRes.status === 'fulfilled' && statsRes.value?.success) {
+        setStats(statsRes.value.data)
+      }
+      if (medsRes.status === 'fulfilled') {
+        const list = medsRes.value?.data?.data || medsRes.value?.data || []
+        setMedicines(Array.isArray(list) ? list : [])
+      }
     } catch (error) {
-      console.error('Error fetching medicines:', error)
+      console.error('Error loading pharmacy:', error)
     } finally {
       setLoading(false)
     }
-  }
+  }, [])
 
-  const StatCard = ({ icon: Icon, title, value, color }) => (
-    <div className={`stat-card stat-${color}`}>
-      <div className="stat-icon">
-        <Icon size={32} />
-      </div>
-      <div className="stat-info">
-        <h3>{value}</h3>
-        <p>{title}</p>
-      </div>
-    </div>
-  )
+  useEffect(() => {
+    fetchData()
+  }, [fetchData])
+
+  const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase()
+    return medicines.filter((m) => {
+      const stock = m.stock ?? m.quantity ?? 0
+      const minLevel = m.minStockLevel ?? m.reorderLevel ?? 10
+      const isLow = stock <= minLevel
+      if (showLowStock && !isLow) return false
+      return (
+        !q ||
+        m.name?.toLowerCase().includes(q) ||
+        m.category?.toLowerCase().includes(q) ||
+        m.supplier?.toLowerCase().includes(q)
+      )
+    })
+  }, [medicines, search, showLowStock])
+
+  if (loading) return <div className="admin-empty">Loading pharmacy inventory...</div>
 
   return (
-    <div className="admin-pharmacy">
-      <div className="page-header">
-        <h1>Pharmacy & Inventory Management</h1>
+    <div className="admin-page">
+      <div className="admin-page-header">
+        <div>
+          <h1>Pharmacy & Inventory Management</h1>
+          <p>Monitor medicine stock levels, low-stock alerts, expiry dates, and valuation</p>
+        </div>
+        <div className="admin-header-actions">
+          <button className="admin-btn-secondary" onClick={fetchData}>
+            <RefreshCw size={16} /> Refresh
+          </button>
+        </div>
       </div>
 
-      {stats && (
-        <div className="stats-grid">
-          <StatCard icon={Package} title="Total Medicines" value={stats.totalMedicines} color="primary" />
-          <StatCard icon={AlertTriangle} title="Low Stock" value={stats.lowStockMedicines} color="warning" />
-          <StatCard icon={AlertTriangle} title="Expiring Soon" value={stats.expiringSoon} color="danger" />
-          <StatCard icon={Package} title="Total Value" value={`$${stats.totalValue.toFixed(2)}`} color="success" />
+      <div className="admin-kpi-grid">
+        <div className="admin-kpi-card">
+          <div className="admin-kpi-icon blue"><Package size={22} /></div>
+          <div><span>Total Medicines</span><h3>{stats?.totalMedicines ?? medicines.length}</h3></div>
         </div>
-      )}
+        <div className="admin-kpi-card">
+          <div className="admin-kpi-icon amber"><AlertTriangle size={22} /></div>
+          <div><span>Low Stock Alerts</span><h3>{stats?.lowStockMedicines ?? 0}</h3></div>
+        </div>
+        <div className="admin-kpi-card">
+          <div className="admin-kpi-icon rose"><Pill size={22} /></div>
+          <div><span>Expiring Soon</span><h3>{stats?.expiringSoon ?? 0}</h3></div>
+        </div>
+        <div className="admin-kpi-card">
+          <div className="admin-kpi-icon green"><DollarSign size={22} /></div>
+          <div><span>Inventory Value</span><h3>₹{(stats?.totalValue ?? 0).toFixed(2)}</h3></div>
+        </div>
+      </div>
 
-      <div className="filters-section">
-        <div className="search-box">
-          <Search size={20} />
+      <div className="admin-filters-bar">
+        <div className="admin-search-box">
+          <Search size={18} />
           <input
             type="text"
-            placeholder="Search medicines..."
+            placeholder="Search medicines by name, category, or supplier..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
-        <button 
-          className={`btn-toggle ${showLowStock ? 'active' : ''}`}
+        <button
+          className={`admin-btn-secondary ${showLowStock ? 'active' : ''}`}
           onClick={() => setShowLowStock(!showLowStock)}
         >
-          Low Stock Only
+          <AlertTriangle size={16} />
+          {showLowStock ? 'Showing Low Stock Only' : 'Filter Low Stock'}
         </button>
       </div>
 
-      <div className="table-container">
-        <table className="admin-table">
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>Category</th>
-              <th>Stock</th>
-              <th>Min Level</th>
-              <th>Expiry Date</th>
-              <th>Supplier</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            {loading ? (
-              <tr><td colSpan="7" className="loading">Loading medicines...</td></tr>
-            ) : medicines.length === 0 ? (
-              <tr><td colSpan="7" className="no-data">No medicines found</td></tr>
-            ) : (
-              medicines.map((med) => (
-                <tr key={med._id}>
-                  <td>{med.name}</td>
-                  <td>{med.category}</td>
-                  <td>{med.stock}</td>
-                  <td>{med.minStockLevel}</td>
-                  <td>{new Date(med.expiryDate).toLocaleDateString()}</td>
-                  <td>{med.supplier || '-'}</td>
-                  <td>
-                    {med.stock <= med.minStockLevel ? (
-                      <span className="status-badge low">Low Stock</span>
-                    ) : (
-                      <span className="status-badge ok">In Stock</span>
-                    )}
-                  </td>
+      <div className="admin-card">
+        <div className="admin-table-wrap">
+          {filtered.length === 0 ? (
+            <div className="admin-empty">No medicines found</div>
+          ) : (
+            <table className="admin-table">
+              <thead>
+                <tr>
+                  <th>Medicine</th>
+                  <th>Category</th>
+                  <th>Stock</th>
+                  <th>Min Level</th>
+                  <th>Unit Price</th>
+                  <th>Expiry Date</th>
+                  <th>Status</th>
                 </tr>
-              ))
-            )}
-          </tbody>
-        </table>
+              </thead>
+              <tbody>
+                {filtered.map((med) => {
+                  const stock = med.stock ?? med.quantity ?? 0
+                  const minLevel = med.minStockLevel ?? med.reorderLevel ?? 10
+                  const isLow = stock <= minLevel
+                  return (
+                    <tr key={med._id}>
+                      <td>
+                        <strong>{med.name}</strong>
+                        {med.manufacturer && <div style={{ fontSize: '0.76rem', color: '#94a3b8' }}>{med.manufacturer}</div>}
+                      </td>
+                      <td><span className="admin-badge gray">{med.category || 'General'}</span></td>
+                      <td><strong>{stock}</strong></td>
+                      <td>{minLevel}</td>
+                      <td>₹{med.price ?? med.unitPrice ?? 0}</td>
+                      <td>{med.expiryDate ? new Date(med.expiryDate).toLocaleDateString() : '—'}</td>
+                      <td>
+                        <span className={`admin-badge ${isLow ? 'amber' : 'green'}`}>
+                          {isLow ? 'Low Stock' : 'In Stock'}
+                        </span>
+                      </td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          )}
+        </div>
       </div>
     </div>
   )

@@ -33,6 +33,15 @@ export const adminApi = {
   // Notifications
   getNotifications: () => api.get('/admin/notifications'),
   createNotification: (data) => api.post('/admin/notifications', data),
+
+  // Lab Admin
+  getLabStats: () => api.get('/lab-admin/stats'),
+  getLabTests: (params) => api.get('/lab-admin/tests', { params }),
+  getLabWorkload: () => api.get('/lab-admin/technicians/workload'),
+
+  // Pharmacy & Billing
+  getMedicines: (params) => api.get('/pharmacy/medicines', { params }),
+  getBills: (params) => api.get('/bills', { params })
 };
 
 export default adminApi;
