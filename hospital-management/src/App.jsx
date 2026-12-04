@@ -1,87 +1,112 @@
-import React from 'react'
+import React, { Suspense, lazy } from 'react'
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 import { AuthProvider, useAuth } from './context/AuthContext'
-import Layout from './components/Layout'
-import DoctorLayout from './components/DoctorLayout'
-import PatientLayout from './components/PatientLayout'
-import AdminLayout from './components/AdminLayout'
-import ReceptionistLayout from './components/ReceptionistLayout'
-import PharmacistLayout from './components/PharmacistLayout'
-import Dashboard from './pages/Dashboard'
-import Patients from './pages/Patients'
-import Doctors from './pages/Doctors'
-import Appointments from './pages/Appointments'
-import MedicalRecords from './pages/MedicalRecords'
-import Departments from './pages/Departments'
 import Login from './pages/Login'
 import PatientLogin from './pages/PatientLogin'
-import PatientDashboard from './pages/PatientDashboard'
-import PatientAppointments from './pages/PatientAppointments'
-import PatientDoctors from './pages/PatientDoctors'
-import PatientMedicalRecords from './pages/PatientMedicalRecords'
-import PatientPrescriptions from './pages/PatientPrescriptions'
-import PatientLabReports from './pages/PatientLabReports'
-import PatientBilling from './pages/PatientBilling'
-import PatientNotifications from './pages/PatientNotifications'
-import PatientProfile from './pages/PatientProfile'
-import PatientSupport from './pages/PatientSupport'
-import AdminDashboard from './pages/AdminDashboard'
-import AdminUsers from './pages/AdminUsers'
-import AdminPatients from './pages/AdminPatients'
-import AdminAppointments from './pages/AdminAppointments'
-import AdminPharmacy from './pages/AdminPharmacy'
-import AdminLab from './pages/AdminLab'
-import AdminFinancial from './pages/AdminFinancial'
-import AdminReports from './pages/AdminReports'
-import AdminNotifications from './pages/AdminNotifications'
-import AdminSettings from './pages/AdminSettings'
-import AdminProfile from './pages/AdminProfile'
-import AdminUserManagement from './pages/AdminUserManagement'
-import DoctorDashboard from './pages/DoctorDashboard'
-import DoctorAppointments from './pages/DoctorAppointments'
-import DoctorPatients from './pages/DoctorPatients'
-import DoctorPrescriptions from './pages/DoctorPrescriptions'
-import DoctorMedicalRecords from './pages/DoctorMedicalRecords'
-import DoctorLabReports from './pages/DoctorLabReports'
-import DoctorNotifications from './pages/DoctorNotifications'
-import DoctorProfile from './pages/DoctorProfile'
-import ReceptionistDashboard from './pages/ReceptionistDashboard'
-import PatientRegistration from './pages/PatientRegistration'
-import ReceptionistPatientList from './pages/ReceptionistPatientList'
-import ReceptionistAppointments from './pages/ReceptionistAppointments'
-import DoctorSchedule from './pages/DoctorSchedule'
-import Billing from './pages/Billing'
-import Invoice from './pages/Invoice'
-import Enquiries from './pages/Enquiries'
-import Notifications from './pages/Notifications'
-import ReceptionistProfile from './pages/ReceptionistProfile'
 import PharmacistLogin from './pages/PharmacistLogin'
-import PharmacistDashboard from './pages/PharmacistDashboard'
-import PrescriptionManagement from './pages/PrescriptionManagement'
-import MedicineInventory from './pages/MedicineInventory'
-import PharmacyBilling from './pages/PharmacyBilling'
-import PurchaseManagement from './pages/PurchaseManagement'
-import PharmacistProfile from './pages/PharmacistProfile'
-import LabLayout from './components/LabLayout'
-import LabDashboard from './pages/LabDashboard'
-import LabTests from './pages/LabTests'
-import LabSamples from './pages/LabSamples'
-import LabResults from './pages/LabResults'
-import LabReports from './pages/LabReports'
-import LabNotifications from './pages/LabNotifications'
-import LabProfile from './pages/LabProfile'
-import NurseLayout from './components/NurseLayout'
-import NurseDashboard from './pages/NurseDashboard'
-import NursePatients from './pages/NursePatients'
-import NurseVitals from './pages/NurseVitals'
-import NurseMedications from './pages/NurseMedications'
-import NurseNotes from './pages/NurseNotes'
-import NurseTasks from './pages/NurseTasks'
-import NurseLabReports from './pages/NurseLabReports'
-import NurseWardManagement from './pages/NurseWardManagement'
-import NurseNotifications from './pages/NurseNotifications'
-import NurseProfile from './pages/NurseProfile'
-import NotFound from './pages/NotFound'
+
+const DoctorLayout = lazy(() => import('./components/DoctorLayout'))
+const PatientLayout = lazy(() => import('./components/PatientLayout'))
+const AdminLayout = lazy(() => import('./components/AdminLayout'))
+const ReceptionistLayout = lazy(() => import('./components/ReceptionistLayout'))
+const PharmacistLayout = lazy(() => import('./components/PharmacistLayout'))
+const LabLayout = lazy(() => import('./components/LabLayout'))
+const NurseLayout = lazy(() => import('./components/NurseLayout'))
+
+const PatientDashboard = lazy(() => import('./pages/PatientDashboard'))
+const PatientAppointments = lazy(() => import('./pages/PatientAppointments'))
+const PatientDoctors = lazy(() => import('./pages/PatientDoctors'))
+const PatientMedicalRecords = lazy(() => import('./pages/PatientMedicalRecords'))
+const PatientPrescriptions = lazy(() => import('./pages/PatientPrescriptions'))
+const PatientLabReports = lazy(() => import('./pages/PatientLabReports'))
+const PatientBilling = lazy(() => import('./pages/PatientBilling'))
+const PatientNotifications = lazy(() => import('./pages/PatientNotifications'))
+const PatientProfile = lazy(() => import('./pages/PatientProfile'))
+const PatientSupport = lazy(() => import('./pages/PatientSupport'))
+
+const AdminDashboard = lazy(() => import('./pages/AdminDashboard'))
+const AdminUsers = lazy(() => import('./pages/AdminUsers'))
+const AdminPatients = lazy(() => import('./pages/AdminPatients'))
+const AdminAppointments = lazy(() => import('./pages/AdminAppointments'))
+const AdminPharmacy = lazy(() => import('./pages/AdminPharmacy'))
+const AdminLab = lazy(() => import('./pages/AdminLab'))
+const AdminFinancial = lazy(() => import('./pages/AdminFinancial'))
+const AdminReports = lazy(() => import('./pages/AdminReports'))
+const AdminNotifications = lazy(() => import('./pages/AdminNotifications'))
+const AdminSettings = lazy(() => import('./pages/AdminSettings'))
+const AdminProfile = lazy(() => import('./pages/AdminProfile'))
+const AdminUserManagement = lazy(() => import('./pages/AdminUserManagement'))
+
+const DoctorDashboard = lazy(() => import('./pages/DoctorDashboard'))
+const DoctorAppointments = lazy(() => import('./pages/DoctorAppointments'))
+const DoctorPatients = lazy(() => import('./pages/DoctorPatients'))
+const DoctorPrescriptions = lazy(() => import('./pages/DoctorPrescriptions'))
+const DoctorMedicalRecords = lazy(() => import('./pages/DoctorMedicalRecords'))
+const DoctorLabReports = lazy(() => import('./pages/DoctorLabReports'))
+const DoctorNotifications = lazy(() => import('./pages/DoctorNotifications'))
+const DoctorProfile = lazy(() => import('./pages/DoctorProfile'))
+
+const ReceptionistDashboard = lazy(() => import('./pages/ReceptionistDashboard'))
+const PatientRegistration = lazy(() => import('./pages/PatientRegistration'))
+const ReceptionistPatientList = lazy(() => import('./pages/ReceptionistPatientList'))
+const ReceptionistAppointments = lazy(() => import('./pages/ReceptionistAppointments'))
+const DoctorSchedule = lazy(() => import('./pages/DoctorSchedule'))
+const Billing = lazy(() => import('./pages/Billing'))
+const Invoice = lazy(() => import('./pages/Invoice'))
+const Enquiries = lazy(() => import('./pages/Enquiries'))
+const Notifications = lazy(() => import('./pages/Notifications'))
+const ReceptionistProfile = lazy(() => import('./pages/ReceptionistProfile'))
+
+const PharmacistDashboard = lazy(() => import('./pages/PharmacistDashboard'))
+const PrescriptionManagement = lazy(() => import('./pages/PrescriptionManagement'))
+const MedicineInventory = lazy(() => import('./pages/MedicineInventory'))
+const PharmacyBilling = lazy(() => import('./pages/PharmacyBilling'))
+const PurchaseManagement = lazy(() => import('./pages/PurchaseManagement'))
+const PharmacistProfile = lazy(() => import('./pages/PharmacistProfile'))
+
+const LabDashboard = lazy(() => import('./pages/LabDashboard'))
+const LabTests = lazy(() => import('./pages/LabTests'))
+const LabSamples = lazy(() => import('./pages/LabSamples'))
+const LabResults = lazy(() => import('./pages/LabResults'))
+const LabReports = lazy(() => import('./pages/LabReports'))
+const LabNotifications = lazy(() => import('./pages/LabNotifications'))
+const LabProfile = lazy(() => import('./pages/LabProfile'))
+
+const NurseDashboard = lazy(() => import('./pages/NurseDashboard'))
+const NursePatients = lazy(() => import('./pages/NursePatients'))
+const NurseVitals = lazy(() => import('./pages/NurseVitals'))
+const NurseMedications = lazy(() => import('./pages/NurseMedications'))
+const NurseNotes = lazy(() => import('./pages/NurseNotes'))
+const NurseTasks = lazy(() => import('./pages/NurseTasks'))
+const NurseLabReports = lazy(() => import('./pages/NurseLabReports'))
+const NurseWardManagement = lazy(() => import('./pages/NurseWardManagement'))
+const NurseNotifications = lazy(() => import('./pages/NurseNotifications'))
+const NurseProfile = lazy(() => import('./pages/NurseProfile'))
+
+const NotFound = lazy(() => import('./pages/NotFound'))
+
+const PageLoader = () => (
+  <div style={{
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'center',
+    alignItems: 'center',
+    blockSize: '100vh',
+    gap: '12px',
+    color: '#475569',
+    fontFamily: 'system-ui, -apple-system, sans-serif'
+  }}>
+    <div style={{
+      width: '36px',
+      height: '36px',
+      border: '3px solid #e2e8f0',
+      borderTopColor: '#2563eb',
+      borderRadius: '50%',
+      animation: 'spin 0.7s linear infinite'
+    }} />
+    <span style={{ fontSize: '0.95rem', fontWeight: 500 }}>Loading...</span>
+  </div>
+)
 
 // Protected Route Component with role-based access
 const ProtectedRoute = ({ children, allowedRoles }) => {
@@ -279,7 +304,9 @@ function App() {
   return (
     <AuthProvider>
       <Router>
-        <AppRoutes />
+        <Suspense fallback={<PageLoader />}>
+          <AppRoutes />
+        </Suspense>
       </Router>
     </AuthProvider>
   )

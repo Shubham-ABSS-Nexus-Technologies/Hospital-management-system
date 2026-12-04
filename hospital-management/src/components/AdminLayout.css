@@ -1,39 +1,46 @@
 .admin-layout {
   display: flex;
   min-height: 100vh;
-  background: #f0f2f5;
+  background: #f1f5f9;
 }
 
 .admin-sidebar {
-  width: 280px;
-  background: linear-gradient(180deg, #1e3a8a 0%, #1e40af 100%);
+  width: 265px;
+  background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
   color: white;
-  transition: all 0.3s ease;
+  transition: all 0.25s ease;
   display: flex;
   flex-direction: column;
-  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+  box-shadow: 4px 0 20px rgba(15, 23, 42, 0.12);
 }
 
 .admin-sidebar.closed {
-  width: 70px;
+  width: 72px;
 }
 
 .sidebar-header {
-  padding: 1.5rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1.35rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .logo {
-  font-size: 1.4rem;
+  font-size: 1.25rem;
   font-weight: 700;
   margin: 0;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.6rem;
+  color: white;
 }
 
 .logo-icon {
-  font-size: 1.6rem;
+  font-size: 1.4rem;
+  background: rgba(59, 130, 246, 0.25);
+  padding: 0.35rem;
+  border-radius: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .sidebar-nav {
