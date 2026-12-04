@@ -1,17 +1,17 @@
 .patient-layout {
   display: flex;
   min-height: 100vh;
-  background: #f5f7fa;
+  background: #f1f5f9;
 }
 
 .patient-sidebar {
   width: 260px;
-  background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(180deg, #0f172a 0%, #1e1b4b 100%);
   color: white;
-  transition: all 0.3s ease;
+  transition: all 0.25s ease;
   display: flex;
   flex-direction: column;
-  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+  box-shadow: 4px 0 24px rgba(15, 23, 42, 0.16);
 }
 
 .patient-sidebar.closed {

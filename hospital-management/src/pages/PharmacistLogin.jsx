@@ -42,14 +42,18 @@ const PharmacistLogin = () => {
     <div className="login-page">
       <div className="login-container">
         <div className="login-card">
+          <div className="portal-switcher">
+            <Link to="/login" className="portal-tab">Staff & Admin</Link>
+            <Link to="/patient-login" className="portal-tab">Patient Portal</Link>
+            <Link to="/pharmacy-login" className="portal-tab active">Pharmacy</Link>
+          </div>
+
           <div className="login-header">
-            <div className="logo">
-              <div style={{ position: 'relative', display: 'inline-flex' }}>
-                <Pill size={64} strokeWidth={2.5} color="#16a34a" />
-              </div>
+            <div className="hms-brand-badge pharmacy">
+              <Pill size={30} strokeWidth={2.2} />
             </div>
             <h1>Pharmacy Module</h1>
-            <p>Hospital Management System</p>
+            <p>Sign in to manage prescriptions, inventory, and billing</p>
           </div>
 
           <form onSubmit={handleSubmit} className="login-form">

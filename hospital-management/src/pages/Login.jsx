@@ -77,32 +77,18 @@ const Login = () => {
       <div className="login-page">
       <div className="login-container">
         <div className="login-card">
+          <div className="portal-switcher">
+            <Link to="/login" className="portal-tab active">Staff & Admin</Link>
+            <Link to="/patient-login" className="portal-tab">Patient Portal</Link>
+            <Link to="/pharmacy-login" className="portal-tab">Pharmacy</Link>
+          </div>
+
           <div className="login-header">
-            <div className="logo">
-              <div style={{ position: 'relative', display: 'inline-flex' }}>
-                <Stethoscope size={64} strokeWidth={2.5} color="#d4af37" />
-                <Activity 
-                  size={28} 
-                  strokeWidth={3} 
-                  style={{ 
-                    position: 'absolute', 
-                    insetBlockEnd: '-5px', 
-                    insetInlineEnd: '-5px',
-                    color: '#e74c3c',
-                    background: 'white',
-                    borderRadius: '50%',
-                    padding: '2px'
-                  }} 
-                />
-              </div>
+            <div className="hms-brand-badge">
+              <Stethoscope size={30} strokeWidth={2.2} />
             </div>
             <h1>Hospital Management System</h1>
-            <p>Please sign in to continue</p>
-            {import.meta.env.DEV && (
-              <p style={{ fontSize: '0.8rem', color: '#64748b', marginTop: '8px', lineHeight: 1.5 }}>
-                Dev mode: API proxied to <code>localhost:5001</code>. LAN testing: set <code>VITE_API_URL</code> in <code>.env.development</code>
-              </p>
-            )}
+            <p>Sign in to access your role-based hospital workspace</p>
           </div>
 
           {error && (

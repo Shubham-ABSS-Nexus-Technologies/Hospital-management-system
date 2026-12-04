@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
 import { Phone, Lock, User, Mail, Calendar, Activity } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import './PatientLogin.css'
@@ -59,12 +59,18 @@ const PatientLogin = () => {
     <div className="patient-login-page">
       <div className="patient-login-container">
         <div className="patient-login-card">
+          <div className="portal-switcher">
+            <Link to="/login" className="portal-tab">Staff & Admin</Link>
+            <Link to="/patient-login" className="portal-tab active">Patient Portal</Link>
+            <Link to="/pharmacy-login" className="portal-tab">Pharmacy</Link>
+          </div>
+
           <div className="patient-login-header">
             <div className="logo-icon">
-              <Calendar size={48} />
+              <Calendar size={30} />
             </div>
-            <h1>Book Appointment</h1>
-            <p>{isLogin ? 'Login to book your appointment' : 'Register to get started'}</p>
+            <h1>Patient Portal</h1>
+            <p>{isLogin ? 'Sign in to view appointments, prescriptions & lab reports' : 'Create your patient account to book appointments'}</p>
           </div>
 
           {error && (

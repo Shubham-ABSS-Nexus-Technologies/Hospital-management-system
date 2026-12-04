@@ -1,19 +1,17 @@
 .layout {
   display: flex;
   block-size: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  background-attachment: fixed;
+  background: #f1f5f9;
 }
 
 .sidebar {
-  background: linear-gradient(180deg, rgba(44, 62, 80, 0.95) 0%, rgba(52, 73, 94, 0.95) 100%);
-  backdrop-filter: blur(20px);
+  background: linear-gradient(180deg, #0f172a 0%, #1e1b4b 100%);
   color: white;
-  transition: width 0.3s ease;
+  transition: width 0.25s ease;
   display: flex;
   flex-direction: column;
-  box-shadow: 5px 0 30px rgba(0, 0, 0, 0.3);
-  border-inline-end: 3px solid rgba(212, 175, 55, 0.5);
+  box-shadow: 4px 0 24px rgba(15, 23, 42, 0.16);
+  border-inline-end: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .sidebar.open {
