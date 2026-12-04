@@ -15,7 +15,8 @@ import {
   User,
   Menu,
   X,
-  LogOut
+  LogOut,
+  Hospital
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import './AdminLayout.css'
@@ -50,10 +51,17 @@ const AdminLayout = () => {
       {isMobile && sidebarOpen && <div className="sidebar-overlay" onClick={closeSidebar} />}
       <aside className={`admin-sidebar ${sidebarOpen ? 'open' : 'closed'}`}>
         <div className="sidebar-header">
-          <h1 className="logo">
-            <span className="logo-icon">🏥</span>
-            {sidebarOpen && <span>Admin Panel</span>}
-          </h1>
+          <div className="admin-brand">
+            <span className="admin-brand-icon">
+              <Hospital size={22} />
+            </span>
+            {sidebarOpen && (
+              <div className="admin-brand-text">
+                <span className="admin-brand-title">Admin Panel</span>
+                <span className="admin-brand-sub">HMS Control Center</span>
+              </div>
+            )}
+          </div>
         </div>
         
         <nav className="sidebar-nav">
@@ -91,7 +99,8 @@ const AdminLayout = () => {
               <span className="user-role">Administrator</span>
             </div>
             <button className="btn-logout" onClick={handleLogout} title="Logout">
-              <LogOut size={20} />
+              <LogOut size={17} />
+              <span>Logout</span>
             </button>
           </div>
         </header>
