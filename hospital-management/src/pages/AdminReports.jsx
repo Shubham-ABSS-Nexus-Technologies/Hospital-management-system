@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react'
+import React, { useState, useEffect, useCallback, useMemo } from 'react'
 import { BarChart3, Download, RefreshCw, Users, Calendar, Stethoscope } from 'lucide-react'
 import { adminApi } from '../services/adminApi'
 import '../styles/adminShared.css'
@@ -26,16 +26,39 @@ const AdminReports = () => {
     fetchReport()
   }, [fetchReport])
 
-  const rows = Array.isArray(reportData)
-    ? reportData
-    : reportData?.records || reportData?.patients || reportData?.appointments || reportData?.doctors || []
+  const { totalCount, breakdownLabel, breakdownRows } = useMemo(() => {
+    if (!reportData) {
+      return { totalCount: 0, breakdownLabel: 'Category', breakdownRows: [] }
+    }
+    if (reportType === 'patients') {
+      return {
+        totalCount: reportData.totalPatients ?? 0,
+        breakdownLabel: 'Gender',
+        breakdownRows: reportData.patientsByGender || []
+      }
+    }
+    if (reportType === 'appointments') {
+      return {
+        totalCount: reportData.totalAppointments ?? 0,
+        breakdownLabel: 'Status',
+        breakdownRows: reportData.appointmentsByStatus || []
+      }
+    }
+    return {
+      totalCount: reportData.totalDoctors ?? 0,
+      breakdownLabel: 'Department',
+      breakdownRows: reportData.doctorsByDepartment || []
+    }
+  }, [reportData, reportType])
 
   const exportCsv = () => {
-    if (!rows.length) return
-    const keys = Object.keys(rows[0]).filter((k) => typeof rows[0][k] !== 'object' || rows[0][k] === null)
+    if (!breakdownRows.length) return
     const csv = [
-      keys.join(','),
-      ...rows.map((r) => keys.map((k) => `"${String(r[k] ?? '').replace(/"/g, '""')}"`).join(','))
+      `${breakdownLabel},Count,Percentage`,
+      ...breakdownRows.map((r) => {
+        const pct = totalCount > 0 ? ((r.count / totalCount) * 100).toFixed(1) : '0.0'
+        return `"${r._id || 'Unspecified'}",${r.count},${pct}%`
+      })
     ].join('\n')
     const blob = new Blob([csv], { type: 'text/csv' })
     const url = URL.createObjectURL(blob)
@@ -51,13 +74,13 @@ const AdminReports = () => {
       <div className="admin-page-header">
         <div>
           <h1>Reports & Analytics</h1>
-          <p>Structured hospital reports for patients, appointments, and medical staff</p>
+          <p>Structured hospital summary reports for patients, appointments, and medical staff</p>
         </div>
         <div className="admin-header-actions">
           <button className="admin-btn-secondary" onClick={fetchReport}>
             <RefreshCw size={16} /> Refresh
           </button>
-          <button className="admin-btn-primary" onClick={exportCsv} disabled={!rows.length}>
+          <button className="admin-btn-primary" onClick={exportCsv} disabled={!breakdownRows.length}>
             <Download size={16} /> Export CSV
           </button>
         </div>
@@ -89,7 +112,11 @@ const AdminReports = () => {
         </div>
         <div className="admin-kpi-card">
           <div className="admin-kpi-icon green"><Users size={22} /></div>
-          <div><span>Total Records</span><h3>{rows.length}</h3></div>
+          <div><span>Total {reportType}</span><h3>{totalCount}</h3></div>
+        </div>
+        <div className="admin-kpi-card">
+          <div className="admin-kpi-icon purple"><BarChart3 size={22} /></div>
+          <div><span>Breakdown Groups</span><h3>{breakdownRows.length}</h3></div>
         </div>
       </div>
 
@@ -97,49 +124,35 @@ const AdminReports = () => {
         <div className="admin-table-wrap">
           {loading ? (
             <div className="admin-empty">Generating {reportType} report...</div>
-          ) : rows.length === 0 ? (
+          ) : breakdownRows.length === 0 ? (
             <div className="admin-empty">No records available for this report</div>
           ) : (
             <table className="admin-table">
               <thead>
                 <tr>
-                  {reportType === 'patients' && (<><th>Name</th><th>Age / Gender</th><th>Blood Group</th><th>Status</th><th>Phone</th></>)}
-                  {reportType === 'appointments' && (<><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th></>)}
-                  {reportType === 'doctors' && (<><th>Doctor</th><th>Specialization</th><th>Department</th><th>Experience</th><th>Fee</th></>)}
+                  <th>{breakdownLabel}</th>
+                  <th>Count</th>
+                  <th>Share</th>
                 </tr>
               </thead>
               <tbody>
-                {rows.map((item, idx) => (
-                  <tr key={item._id || idx}>
-                    {reportType === 'patients' && (
-                      <>
-                        <td><strong>{item.name}</strong></td>
-                        <td>{item.age || '—'} · {item.gender || '—'}</td>
-                        <td><span className="admin-badge blue">{item.bloodGroup || 'O+'}</span></td>
-                        <td><span className={`admin-badge ${(item.status || 'stable').toLowerCase()}`}>{item.status || 'Stable'}</span></td>
-                        <td>{item.phone || '—'}</td>
-                      </>
-                    )}
-                    {reportType === 'appointments' && (
-                      <>
-                        <td><strong>{item.patient?.name || 'Unknown'}</strong></td>
-                        <td>{item.doctor?.name ? `Dr. ${item.doctor.name.replace(/^Dr\.\s*/i, '')}` : '—'}</td>
-                        <td>{item.date ? new Date(item.date).toLocaleDateString() : '—'}</td>
-                        <td>{item.time || '—'}</td>
-                        <td><span className={`admin-badge ${(item.status || 'pending').toLowerCase()}`}>{item.status}</span></td>
-                      </>
-                    )}
-                    {reportType === 'doctors' && (
-                      <>
-                        <td><strong>{item.name ? `Dr. ${item.name.replace(/^Dr\.\s*/i, '')}` : '—'}</strong></td>
-                        <td>{item.specialization || 'General'}</td>
-                        <td>{item.department?.name || item.department || '—'}</td>
-                        <td>{item.experience ?? 0} yrs</td>
-                        <td>₹{item.consultationFee ?? 500}</td>
-                      </>
-                    )}
-                  </tr>
-                ))}
+                {breakdownRows.map((row, idx) => {
+                  const pct = totalCount > 0 ? Math.round((row.count / totalCount) * 100) : 0
+                  return (
+                    <tr key={row._id || idx}>
+                      <td><strong>{row._id || 'Unspecified'}</strong></td>
+                      <td>{row.count}</td>
+                      <td>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', maxWidth: 260 }}>
+                          <div style={{ flex: 1, height: 8, background: '#e2e8f0', borderRadius: 999, overflow: 'hidden' }}>
+                            <div style={{ width: `${pct}%`, height: '100%', background: '#2563eb', borderRadius: 999 }} />
+                          </div>
+                          <span style={{ fontSize: '0.82rem', fontWeight: 600, color: '#475569' }}>{pct}%</span>
+                        </div>
+                      </td>
+                    </tr>
+                  )
+                })}
               </tbody>
             </table>
           )}

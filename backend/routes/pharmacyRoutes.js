@@ -38,8 +38,12 @@ const {
   getPurchaseStats
 } = require('../controllers/purchaseController');
 
-// Apply authentication and authorization to all routes
+// Apply authentication to all routes
 router.use(protect);
+
+// Allow both Pharmacist and Admin to view medicine inventory
+router.get('/medicines', authorize('Pharmacist', 'Admin'), getMedicines);
+
 router.use(authorize('Pharmacist'));
 
 // Medicine routes - specific paths before :id
@@ -48,7 +52,6 @@ router.get('/medicines/alerts/low-stock', getLowStockAlerts);
 router.get('/medicines/alerts/expired', getExpiredMedicines);
 
 router.route('/medicines')
-  .get(getMedicines)
   .post(addMedicine);
 
 router.route('/medicines/:id')

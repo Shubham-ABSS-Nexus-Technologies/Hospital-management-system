@@ -73,7 +73,6 @@ const getAllLabTests = async (req, res) => {
     const tests = await LabTest.find(query)
       .populate('patient', 'name age gender phone')
       .populate('doctor', 'name specialization')
-      .populate('assignedTo', 'name email')
       .populate('createdBy', 'name email')
       .sort({ createdAt: -1 })
       .skip(skip)
