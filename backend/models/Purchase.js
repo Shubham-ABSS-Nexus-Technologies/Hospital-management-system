@@ -102,7 +102,7 @@ const purchaseSchema = new mongoose.Schema({
 });
 
 // Auto-generate purchase number
-purchaseSchema.pre('save', async function(next) {
+purchaseSchema.pre('save', async function() {
   if (this.isNew) {
     const count = await mongoose.model('Purchase').countDocuments();
     this.purchaseNumber = `PUR-${Date.now()}-${(count + 1).toString().padStart(4, '0')}`;
@@ -111,7 +111,6 @@ purchaseSchema.pre('save', async function(next) {
     this.subtotal = this.items.reduce((sum, item) => sum + item.total, 0);
     this.totalAmount = this.subtotal + this.tax;
   }
-  next();
 });
 
 module.exports = mongoose.model('Purchase', purchaseSchema);

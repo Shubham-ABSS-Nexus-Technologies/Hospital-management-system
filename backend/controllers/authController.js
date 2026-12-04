@@ -7,7 +7,9 @@ const Patient = require('../models/Patient');
 // @access  Public
 const registerUser = async (req, res) => {
   try {
-    const { name, email, password, role, doctorProfile } = req.body;
+    const { name, email, password } = req.body;
+    // Public self-registration is strictly limited to Patient accounts
+    const role = 'Patient';
     
     // Check if user exists
     const userExists = await User.findOne({ email });
@@ -20,23 +22,20 @@ const registerUser = async (req, res) => {
       name,
       email,
       password,
-      role,
-      doctorProfile
+      role
     });
     
-    // If role is Patient, create a Patient record and link it
-    if (role === 'Patient') {
-      await Patient.create({
-        user: user._id,
-        name: name,
-        email: email,
-        age: 0, // Can be updated later
-        gender: 'Other', // Can be updated later
-        bloodGroup: 'O+', // Can be updated later
-        phone: req.body.phone || '',
-        address: req.body.address || 'Not provided'
-      });
-    }
+    // Create a linked Patient record
+    await Patient.create({
+      user: user._id,
+      name: name,
+      email: email,
+      age: 0, // Can be updated later
+      gender: 'Other', // Can be updated later
+      bloodGroup: 'O+', // Can be updated later
+      phone: req.body.phone || '',
+      address: req.body.address || 'Not provided'
+    });
     
     // Generate token
     const token = jwt.sign(

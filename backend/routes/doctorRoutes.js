@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const { protect, authorize } = require('../middleware/auth');
 const {
   getDoctors,
   getDoctor,
@@ -11,22 +12,24 @@ const {
   getDoctorProfile
 } = require('../controllers/doctorController');
 
+router.use(protect);
+
 router.route('/')
   .get(getDoctors)
-  .post(createDoctor);
+  .post(authorize('Admin'), createDoctor);
 
 router.route('/profile')
-  .get(getDoctorProfile);
-
-router.route('/:id')
-  .get(getDoctor)
-  .put(updateDoctor)
-  .delete(deleteDoctor);
+  .get(authorize('Doctor'), getDoctorProfile);
 
 router.route('/search/:keyword')
   .get(searchDoctors);
 
 router.route('/department/:department')
   .get(getDoctorsByDepartment);
+
+router.route('/:id')
+  .get(getDoctor)
+  .put(authorize('Admin'), updateDoctor)
+  .delete(authorize('Admin'), deleteDoctor);
 
 module.exports = router;

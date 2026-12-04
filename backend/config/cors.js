@@ -1,35 +1,29 @@
 // Simplified, production-safe CORS configuration
 // Exports: corsOptions, getAllowedOrigins, getSocketCorsOrigins
 
-// Normalize FRONTEND_URL: accept values with paths (e.g. https://site.com/login)
-// and reduce them to origin (scheme + host + optional port).
-let processEnvFrontend = '';
-if (process.env.FRONTEND_URL) {
-  const raw = process.env.FRONTEND_URL.trim();
-  try {
-    // new URL() will throw if string is not absolute
-    const u = new URL(raw);
-    processEnvFrontend = u.origin;
-  } catch (e) {
-    // Fallback: strip path after first single slash following host
-    // Remove trailing slash if present
-    processEnvFrontend = raw.replace(/\/$/, '').replace(/^(https?:\/\/[^\/]+).*/, '$1');
-  }
-}
+// Normalize FRONTEND_URL (supports comma-separated list of origins)
+const envFrontendOrigins = (process.env.FRONTEND_URL || '')
+  .split(',')
+  .map((item) => item.trim())
+  .filter(Boolean)
+  .map((raw) => {
+    try {
+      return new URL(raw).origin;
+    } catch (e) {
+      return raw.replace(/\/$/, '').replace(/^(https?:\/\/[^\/]+).*/, '$1');
+    }
+  });
 
-// Allowed origins (explicit list). Add more origins if needed.
+// Allowed origins (explicit list).
 const allowedOrigins = [
-  'https://shubham-hospital-management.netlify.app',
   'http://localhost:5173',
   'http://localhost:3000'
 ];
 
 // Return array of allowed origins (used by debug endpoints)
 const getAllowedOrigins = () => {
-  // If FRONTEND_URL env var is set, include it (normalize no trailing slash)
-  const envFrontend = processEnvFrontend ? processEnvFrontend.replace(/\/$/, '') : null;
   const set = new Set(allowedOrigins.map((u) => u.replace(/\/$/, '')));
-  if (envFrontend) set.add(envFrontend.replace(/\/$/, ''));
+  envFrontendOrigins.forEach((origin) => set.add(origin.replace(/\/$/, '')));
   return Array.from(set);
 };
 
@@ -47,6 +41,15 @@ const corsOptions = {
     if (!origin) return callback(null, true);
 
     const normalized = origin.replace(/\/$/, '');
+
+    // Allow any localhost/127.0.0.1 origin in development
+    if (
+      process.env.NODE_ENV !== 'production' &&
+      /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(normalized)
+    ) {
+      return callback(null, true);
+    }
+
     const allowed = getAllowedOrigins();
 
     if (allowed.includes(normalized)) {

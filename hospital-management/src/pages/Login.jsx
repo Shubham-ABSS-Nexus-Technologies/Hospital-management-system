@@ -5,15 +5,12 @@ import { Activity, Mail, Lock, Loader, Stethoscope } from 'lucide-react'
 import './Login.css'
 
 const Login = () => {
-  console.log('🔍 Login Component Rendering!')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const { login } = useAuth()
   const navigate = useNavigate()
-  
-  console.log('✅ Login State:', { email, password, error, loading })
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -71,7 +68,6 @@ const Login = () => {
 
   return (
     <>
-      {console.log('🎨 Login Page JSX Rendering!')}
       <div className="login-page">
       <div className="login-container">
         <div className="login-card">
@@ -438,7 +434,7 @@ const Login = () => {
           
           <div style={{textAlign: 'center', marginBlockStart: '20px'}}>
             <button 
-              onClick={() => navigate('/')} 
+              onClick={() => navigate('/patient-login')} 
               style={{
                 background: 'none',
                 border: '1px solid #3498db',
@@ -449,7 +445,7 @@ const Login = () => {
                 fontSize: '0.9rem'
               }}
             >
-              Browse with Demo Data (No Login)
+              Patient Portal (Login / Register)
             </button>
           </div>
         </div>

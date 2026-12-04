@@ -86,7 +86,7 @@ const billSchema = new mongoose.Schema({
 });
 
 // Auto-generate bill number
-billSchema.pre('save', async function(next) {
+billSchema.pre('save', async function() {
   if (this.isNew) {
     const count = await mongoose.model('Bill').countDocuments();
     this.billNumber = `BILL-${Date.now()}-${(count + 1).toString().padStart(4, '0')}`;
@@ -103,7 +103,6 @@ billSchema.pre('save', async function(next) {
       this.paymentStatus = 'Partial';
     }
   }
-  next();
 });
 
 module.exports = mongoose.model('Bill', billSchema);

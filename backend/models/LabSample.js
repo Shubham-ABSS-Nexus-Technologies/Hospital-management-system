@@ -63,7 +63,7 @@ const labSampleSchema = new mongoose.Schema({
 });
 
 // Auto-generate sample ID
-labSampleSchema.pre('save', function(next) {
+labSampleSchema.pre('save', function() {
   if (!this.sampleId) {
     const date = new Date();
     const year = date.getFullYear().toString().slice(-2);
@@ -72,7 +72,6 @@ labSampleSchema.pre('save', function(next) {
     const random = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
     this.sampleId = `SAM${year}${month}${day}${random}`;
   }
-  next();
 });
 
 module.exports = mongoose.model('LabSample', labSampleSchema);

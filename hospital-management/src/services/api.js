@@ -34,7 +34,7 @@ api.interceptors.response.use(
         localStorage.removeItem('token');
         localStorage.removeItem('user');
 
-        const publicPaths = ['/login', '/patient-login', '/pharmacist-login', '/register'];
+        const publicPaths = ['/login', '/patient-login', '/pharmacy-login', '/register'];
         const isPublicPath = publicPaths.some((path) => window.location.pathname.startsWith(path));
 
         if (!isPublicPath) {

@@ -1,11 +1,12 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Phone, Lock, User, Mail, Calendar, Activity } from 'lucide-react'
-import api from '../services/api'
+import { useAuth } from '../context/AuthContext'
 import './PatientLogin.css'
 
 const PatientLogin = () => {
   const navigate = useNavigate()
+  const { login, register } = useAuth()
   const [isLogin, setIsLogin] = useState(true)
   const [formData, setFormData] = useState({
     name: '',
@@ -27,35 +28,28 @@ const PatientLogin = () => {
 
     try {
       if (isLogin) {
-        // Login existing patient
-        const response = await api.post('/auth/login', {
-          email: formData.email || formData.phone,
-          password: formData.password
-        })
-
-        if (response.data.success) {
-          localStorage.setItem('token', response.data.data.token)
-          localStorage.setItem('user', JSON.stringify(response.data.data))
+        const result = await login(formData.email || formData.phone, formData.password)
+        if (result.success) {
           navigate('/patient/dashboard')
+        } else {
+          setError(result.message || 'Login failed. Please try again.')
         }
       } else {
-        // Register new patient
-        const response = await api.post('/auth/register', {
+        const result = await register({
           name: formData.name,
           phone: formData.phone,
           email: formData.email,
           password: formData.password,
           role: 'Patient'
         })
-
-        if (response.data.success) {
-          localStorage.setItem('token', response.data.data.token)
-          localStorage.setItem('user', JSON.stringify(response.data.data))
+        if (result.success) {
           navigate('/patient/dashboard')
+        } else {
+          setError(result.message || 'Registration failed. Please try again.')
         }
       }
     } catch (err) {
-      setError(err.response?.data?.message || 'Something went wrong')
+      setError(err.message || 'Something went wrong')
     } finally {
       setLoading(false)
     }
@@ -95,17 +89,19 @@ const PatientLogin = () => {
               </div>
             )}
 
-            <div className="form-group">
-              <Phone size={20} />
-              <input
-                type="tel"
-                name="phone"
-                placeholder="Phone Number"
-                value={formData.phone}
-                onChange={handleInputChange}
-                required
-              />
-            </div>
+            {!isLogin && (
+              <div className="form-group">
+                <Phone size={20} />
+                <input
+                  type="tel"
+                  name="phone"
+                  placeholder="Phone Number"
+                  value={formData.phone}
+                  onChange={handleInputChange}
+                  required
+                />
+              </div>
+            )}
 
             <div className="form-group">
               <Mail size={20} />

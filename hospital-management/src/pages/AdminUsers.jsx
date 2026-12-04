@@ -67,7 +67,10 @@ const AdminUsers = () => {
           <option value="All">All Roles</option>
           <option value="Admin">Admin</option>
           <option value="Doctor">Doctor</option>
+          <option value="Nurse">Nurse</option>
           <option value="Receptionist">Receptionist</option>
+          <option value="Pharmacist">Pharmacist</option>
+          <option value="Lab Technician">Lab Technician</option>
           <option value="Patient">Patient</option>
         </select>
       </div>
@@ -94,7 +97,10 @@ const AdminUsers = () => {
                   >
                     <option value="Admin">Admin</option>
                     <option value="Doctor">Doctor</option>
+                    <option value="Nurse">Nurse</option>
                     <option value="Receptionist">Receptionist</option>
+                    <option value="Pharmacist">Pharmacist</option>
+                    <option value="Lab Technician">Lab Technician</option>
                     <option value="Patient">Patient</option>
                   </select>
                 </td>

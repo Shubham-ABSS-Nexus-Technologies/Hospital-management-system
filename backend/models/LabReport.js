@@ -65,7 +65,7 @@ const labReportSchema = new mongoose.Schema({
 });
 
 // Auto-generate report ID
-labReportSchema.pre('save', function(next) {
+labReportSchema.pre('save', function() {
   if (!this.reportId) {
     const date = new Date();
     const year = date.getFullYear().toString().slice(-2);
@@ -74,7 +74,6 @@ labReportSchema.pre('save', function(next) {
     const random = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
     this.reportId = `RPT${year}${month}${day}${random}`;
   }
-  next();
 });
 
 module.exports = mongoose.model('LabReport', labReportSchema);

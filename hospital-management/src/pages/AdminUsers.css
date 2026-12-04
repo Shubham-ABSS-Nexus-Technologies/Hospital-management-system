@@ -9,7 +9,7 @@
 
 .users-table-container { background: white; padding: 1.5rem; border-radius: 0.75rem; box-shadow: 0 2px 8px rgba(0,0,0,0.05); overflow-x: auto; }
 .users-table-container table { width: 100%; border-collapse: collapse; }
-.users-table-container th { padding: 1rem; text-align: left; background: #f9fafb; font-weight: 600; border-bottom: 2px solid #e5e7eb; }
+.users-table-container th { padding: 1rem; text-align: left; background: #f9fafb; color: #374151; font-weight: 600; border-bottom: 2px solid #e5e7eb; }
 .users-table-container td { padding: 1rem; border-bottom: 1px solid #e5e7eb; }
 .users-table-container select { padding: 0.5rem; border: 1px solid #e5e7eb; border-radius: 0.375rem; }
 .btn-delete { background: none; border: none; color: #dc2626; cursor: pointer; padding: 0.5rem; }

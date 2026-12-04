@@ -24,10 +24,16 @@ export const AuthProvider = ({ children }) => {
     const token = localStorage.getItem('token');
     
     if (storedUser && token) {
-      const userData = JSON.parse(storedUser);
-      setUser(userData);
-      setIsAuthenticated(true);
-      initializeSocket(token);
+      try {
+        const userData = JSON.parse(storedUser);
+        setUser(userData);
+        setIsAuthenticated(true);
+        initializeSocket(token);
+      } catch (err) {
+        console.error('Failed to parse stored user:', err);
+        localStorage.removeItem('user');
+        localStorage.removeItem('token');
+      }
     }
     setLoading(false);
   }, []);
@@ -60,6 +66,10 @@ export const AuthProvider = ({ children }) => {
       if (response.success) {
         setUser(response.data);
         setIsAuthenticated(true);
+        const token = localStorage.getItem('token');
+        if (token) {
+          initializeSocket(token);
+        }
         return { success: true };
       }
       return { success: false, message: 'Registration failed' };

@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const { protect, authorize } = require('../middleware/auth');
 const {
   getDepartments,
   getDepartment,
@@ -9,16 +10,18 @@ const {
   getDepartmentStats
 } = require('../controllers/departmentController');
 
+router.use(protect);
+
 router.route('/')
   .get(getDepartments)
-  .post(createDepartment);
+  .post(authorize('Admin'), createDepartment);
 
 router.route('/stats/overview')
   .get(getDepartmentStats);
 
 router.route('/:id')
   .get(getDepartment)
-  .put(updateDepartment)
-  .delete(deleteDepartment);
+  .put(authorize('Admin'), updateDepartment)
+  .delete(authorize('Admin'), deleteDepartment);
 
 module.exports = router;

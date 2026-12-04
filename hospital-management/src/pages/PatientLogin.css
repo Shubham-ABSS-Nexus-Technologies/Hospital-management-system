@@ -66,19 +66,23 @@
   gap: 15px;
 }
 
-.form-group {
+.patient-form .form-group {
   position: relative;
   display: flex;
+  flex-direction: row;
   align-items: center;
 }
 
-.form-group svg {
+.patient-form .form-group svg {
   position: absolute;
   left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
   color: #95a5a6;
+  pointer-events: none;
 }
 
-.form-group input {
+.patient-form .form-group input {
   width: 100%;
   padding: 14px 15px 14px 45px;
   border: 2px solid #e0e0e0;
@@ -87,7 +91,7 @@
   transition: all 0.3s;
 }
 
-.form-group input:focus {
+.patient-form .form-group input:focus {
   outline: none;
   border-color: #667eea;
   box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);

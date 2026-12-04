@@ -104,8 +104,9 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// Socket.IO status endpoint
-app.get('/api/socket-status', (req, res) => {
+// Socket.IO status endpoint (Admin only)
+const { protect, authorize } = require('./middleware/auth');
+app.get('/api/socket-status', protect, authorize('Admin'), (req, res) => {
   const { getConnectedUsers, getOnlineCountByRole } = require('./services/socketService');
   
   res.json({
@@ -134,27 +135,13 @@ if (process.env.NODE_ENV === 'development') {
   });
 }
 
-// Production CORS debug (for troubleshooting)
-app.get('/api/debug/cors', (req, res) => {
-  const { getAllowedOrigins } = require('./config/cors');
-  res.json({
-    success: true,
-    environment: process.env.NODE_ENV,
-    frontendUrl: process.env.FRONTEND_URL || '❌ NOT SET',
-    requestOrigin: req.headers.origin,
-    allowedOrigins: getAllowedOrigins(),
-    corsEnabled: getAllowedOrigins().length > 0,
-    message: getAllowedOrigins().length === 0 ? '⚠️ FRONTEND_URL not configured' : '✅ CORS configured'
-  });
-});
-
 // ============================================================================
 // ERROR HANDLING MIDDLEWARE
 // ============================================================================
 
 // CORS error handler
 app.use((err, req, res, next) => {
-  if (err.message?.startsWith('CORS blocked')) {
+  if (err.message === 'Not allowed by CORS' || err.message?.startsWith('CORS blocked')) {
     console.error(`❌ CORS Error: ${err.message}`);
     return res.status(403).json({
       success: false,

@@ -10,7 +10,7 @@ const LabNotification = require('./models/LabNotification');
 dotenv.config();
 
 // Connect to database
-mongoose.connect(process.env.MONGO_URI || 'mongodb://localhost:27017/hospital-management')
+mongoose.connect(process.env.MONGODB_URI || process.env.MONGO_URI || 'mongodb://localhost:27017/hospital-management')
   .then(() => console.log('MongoDB connected'))
   .catch(err => console.error('MongoDB connection error:', err));
 

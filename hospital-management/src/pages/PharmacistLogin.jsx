@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { Pill, Mail, Lock, Loader } from 'lucide-react'
 import './Login.css'
@@ -47,9 +47,9 @@ const PharmacistLogin = () => {
               <div style={{ position: 'relative', display: 'inline-flex' }}>
                 <Pill size={64} strokeWidth={2.5} color="#16a34a" />
               </div>
-              <h1>Pharmacy Module</h1>
-              <p>Hospital Management System</p>
             </div>
+            <h1>Pharmacy Module</h1>
+            <p>Hospital Management System</p>
           </div>
 
           <form onSubmit={handleSubmit} className="login-form">
@@ -104,10 +104,18 @@ const PharmacistLogin = () => {
             </button>
           </form>
 
-          <div className="login-footer">
-            <p>
-              <a href="/login">Back to Main Login</a>
-            </p>
+          <div className="login-footer" style={{ textAlign: 'center', marginTop: '20px' }}>
+            <Link
+              to="/login"
+              style={{
+                color: '#3498db',
+                textDecoration: 'none',
+                fontWeight: 600,
+                fontSize: '0.95rem'
+              }}
+            >
+              ← Back to Main Login
+            </Link>
           </div>
         </div>
       </div>

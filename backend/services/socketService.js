@@ -68,8 +68,14 @@ const initializeSocket = (server) => {
       onlineCount: connectedUsers.size
     });
 
-    // Handle client events
+    // Handle client events (restrict room joins to prevent cross-role/user eavesdropping)
     socket.on('join_room', (room) => {
+      if (typeof room !== 'string') return;
+      const isOwnRoom = room === `user:${socket.userId}` || room === `role:${socket.userRole}`;
+      const isChatRoom = room.startsWith('room:');
+      if (!isOwnRoom && !isChatRoom) {
+        return socket.emit('error', { message: 'Not authorized to join this room' });
+      }
       socket.join(room);
       console.log(`📍 ${socket.userName} joined room: ${room}`);
     });
