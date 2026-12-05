@@ -17,29 +17,29 @@ const getDashboardStats = async (req, res) => {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
-    // Get counts
-    const totalPatients = await Patient.countDocuments();
-    const totalDoctors = await Doctor.countDocuments();
-    const totalUsers = await User.countDocuments();
-    
-    const appointmentsToday = await Appointment.countDocuments({
-      date: { $gte: today }
-    });
-
-    const pendingAppointments = await Appointment.countDocuments({
-      status: 'Pending'
-    });
-
-    const pendingBills = await Bill.countDocuments({
-      paymentStatus: 'Pending'
-    });
-
-    // Recent appointments
-    const recentAppointments = await Appointment.find()
-      .populate('patient', 'name')
-      .populate('doctor', 'name specialization')
-      .sort({ createdAt: -1 })
-      .limit(5);
+    // Run all counts and recent appointments in parallel
+    const [
+      totalPatients,
+      totalDoctors,
+      totalUsers,
+      appointmentsToday,
+      pendingAppointments,
+      pendingBills,
+      recentAppointments
+    ] = await Promise.all([
+      Patient.countDocuments(),
+      Doctor.countDocuments(),
+      User.countDocuments(),
+      Appointment.countDocuments({ date: { $gte: today } }),
+      Appointment.countDocuments({ status: 'Pending' }),
+      Bill.countDocuments({ paymentStatus: { $in: ['Pending', 'Unpaid', 'Partial'] } }),
+      Appointment.find()
+        .populate('patient', 'name')
+        .populate('doctor', 'name specialization')
+        .sort({ createdAt: -1 })
+        .limit(5)
+        .lean()
+    ]);
 
     res.json({
       success: true,

@@ -9,12 +9,18 @@ const api = axios.create({
   timeout: 30000
 });
 
-// Lightweight 25s in-memory GET cache to make tab switching instant
+// Lightweight 60s in-memory + sessionStorage GET cache for instant page loads
 const getCache = new Map();
-const CACHE_TTL_MS = 25000;
+const CACHE_TTL_MS = 60000;
+const SESSION_PREFIX = 'hms_cache:';
 
 export const clearApiCache = () => {
   getCache.clear();
+  try {
+    Object.keys(sessionStorage).forEach((k) => {
+      if (k.startsWith(SESSION_PREFIX)) sessionStorage.removeItem(k);
+    });
+  } catch (e) {}
 };
 
 const rawGet = api.get.bind(api);
@@ -24,12 +30,33 @@ api.get = (url, config = {}) => {
   }
   const token = localStorage.getItem('token') || '';
   const key = `${token.slice(-12)}:${url}:${JSON.stringify(config.params || {})}`;
-  const cached = getCache.get(key);
-  if (cached && Date.now() - cached.time < CACHE_TTL_MS) {
-    return Promise.resolve(cached.response);
+  const now = Date.now();
+
+  const memCached = getCache.get(key);
+  if (memCached && now - memCached.time < CACHE_TTL_MS) {
+    return Promise.resolve(memCached.response);
   }
+
+  try {
+    const rawSession = sessionStorage.getItem(SESSION_PREFIX + key);
+    if (rawSession) {
+      const parsed = JSON.parse(rawSession);
+      if (now - parsed.time < CACHE_TTL_MS) {
+        const response = { data: parsed.data, status: 200 };
+        getCache.set(key, { time: parsed.time, response });
+        return Promise.resolve(response);
+      }
+    }
+  } catch (e) {}
+
   return rawGet(url, config).then((response) => {
     getCache.set(key, { time: Date.now(), response });
+    try {
+      sessionStorage.setItem(
+        SESSION_PREFIX + key,
+        JSON.stringify({ time: Date.now(), data: response.data })
+      );
+    } catch (e) {}
     return response;
   });
 };

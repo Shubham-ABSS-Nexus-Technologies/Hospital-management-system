@@ -1,6 +1,6 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
 import { authService } from '../services';
-import { clearApiCache } from '../services/api';
+import api, { clearApiCache } from '../services/api';
 import { getApiErrorMessage } from '../utils/apiErrors';
 import { initializeSocket, disconnectSocket } from '../services/socketService';
 
@@ -38,6 +38,15 @@ export const AuthProvider = ({ children }) => {
     }
     setLoading(false);
   }, []);
+
+  // Keep Render backend warm while user is active
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    const interval = setInterval(() => {
+      api.get('/health', { noCache: true }).catch(() => {});
+    }, 4 * 60 * 1000);
+    return () => clearInterval(interval);
+  }, [isAuthenticated]);
 
   const login = async (email, password) => {
     try {
