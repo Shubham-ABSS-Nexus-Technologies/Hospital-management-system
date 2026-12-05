@@ -286,10 +286,10 @@ const Login = () => {
               <p><strong>💊 Pharmacist Login:</strong></p>
               <div className="credentials-box">
                 <p><strong>Email:</strong> pharmacist@hospital.com</p>
-                <p><strong>Password:</strong> pharmacy123</p>
+                <p><strong>Password:</strong> pharmacist123</p>
               </div>
               <button 
-                onClick={() => { setEmail('pharmacist@hospital.com'); setPassword('pharmacy123'); }}
+                onClick={() => { setEmail('pharmacist@hospital.com'); setPassword('pharmacist123'); }}
                 className="quick-login-btn"
                 style={{
                   display: 'block',

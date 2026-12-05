@@ -46,84 +46,84 @@ export const getSocket = () => socket;
 export const onPatientUpdate = (callback) => {
   if (socket) {
     socket.on('patient_update', callback);
-    return () => socket.off('patient_update', callback);
+    return () => socket?.off('patient_update', callback);
   }
 };
 
 export const onAppointmentUpdate = (callback) => {
   if (socket) {
     socket.on('appointment_update', callback);
-    return () => socket.off('appointment_update', callback);
+    return () => socket?.off('appointment_update', callback);
   }
 };
 
 export const onLabTestUpdate = (callback) => {
   if (socket) {
     socket.on('lab_test_update', callback);
-    return () => socket.off('lab_test_update', callback);
+    return () => socket?.off('lab_test_update', callback);
   }
 };
 
 export const onPrescriptionUpdate = (callback) => {
   if (socket) {
     socket.on('prescription_update', callback);
-    return () => socket.off('prescription_update', callback);
+    return () => socket?.off('prescription_update', callback);
   }
 };
 
 export const onInventoryUpdate = (callback) => {
   if (socket) {
     socket.on('inventory_update', callback);
-    return () => socket.off('inventory_update', callback);
+    return () => socket?.off('inventory_update', callback);
   }
 };
 
 export const onLowStockAlert = (callback) => {
   if (socket) {
     socket.on('low_stock_alert', callback);
-    return () => socket.off('low_stock_alert', callback);
+    return () => socket?.off('low_stock_alert', callback);
   }
 };
 
 export const onNewNotification = (callback) => {
   if (socket) {
     socket.on('new_notification', callback);
-    return () => socket.off('new_notification', callback);
+    return () => socket?.off('new_notification', callback);
   }
 };
 
 export const onActivityLogUpdate = (callback) => {
   if (socket) {
     socket.on('activity_log_update', callback);
-    return () => socket.off('activity_log_update', callback);
+    return () => socket?.off('activity_log_update', callback);
   }
 };
 
 export const onDashboardUpdate = (callback) => {
   if (socket) {
     socket.on('dashboard_update', callback);
-    return () => socket.off('dashboard_update', callback);
+    return () => socket?.off('dashboard_update', callback);
   }
 };
 
 export const onUserJoined = (callback) => {
   if (socket) {
     socket.on('user_joined', callback);
-    return () => socket.off('user_joined', callback);
+    return () => socket?.off('user_joined', callback);
   }
 };
 
 export const onUserLeft = (callback) => {
   if (socket) {
     socket.on('user_left', callback);
-    return () => socket.off('user_left', callback);
+    return () => socket?.off('user_left', callback);
   }
 };
 
 export const onConnectedUsersCount = (callback) => {
   if (socket) {
     socket.on('connected_users_count', callback);
-    return () => socket.off('connected_users_count', callback);
+    return () => socket?.off('connected_users_count', callback);
   }
 };
 

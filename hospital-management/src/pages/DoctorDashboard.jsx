@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { User, Mail, Phone, Calendar, Clock, FileText, Users, Activity } from 'lucide-react'
 import { appointmentService, patientService, doctorService, doctorPortalService } from '../services'
 import { onAppointmentUpdate, onPatientUpdate } from '../services/socketService'
+import { formatDoctorName } from '../utils/formatters'
 import './DoctorDashboard.css'
 
 const DoctorDashboard = () => {
@@ -117,7 +118,7 @@ const DoctorDashboard = () => {
     <div className="doctor-dashboard-content">
       <div className="page-header">
         <h1>Doctor Dashboard</h1>
-        <p>Welcome back, Dr. {doctor?.name}</p>
+        <p>Welcome back, {formatDoctorName(doctor?.name, 'Doctor')}</p>
       </div>
 
       {/* Stats Cards */}
@@ -162,7 +163,7 @@ const DoctorDashboard = () => {
               <User size={48} />
             </div>
             <div>
-              <h3>Dr. {doctor?.name || 'Loading...'}</h3>
+              <h3>{formatDoctorName(doctor?.name, 'Loading...')}</h3>
               <p>{doctor?.specialization || doctor?.department || 'General Physician'}</p>
             </div>
           </div>

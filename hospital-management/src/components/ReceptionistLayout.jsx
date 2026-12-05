@@ -48,8 +48,8 @@ const ReceptionistLayout = () => {
   const fetchUnreadCount = async () => {
     try {
       const response = await notificationService.getUnreadCount()
-      if (response.success) {
-        setUnreadCount(response.data.count)
+      if (response?.success) {
+        setUnreadCount(response.data?.count ?? response.unreadCount ?? 0)
       }
     } catch (error) {
       console.error('Error fetching unread count:', error)
