@@ -21,15 +21,14 @@ const DoctorLayout = () => {
   const { sidebarOpen, toggleSidebar, closeSidebar, isMobile } = useSidebar()
   const location = useLocation()
   const navigate = useNavigate()
-  const { logout } = useAuth()
+  const { user: authUser, logout } = useAuth()
 
   const handleLogout = () => {
     logout()
     navigate('/login')
   }
 
-  // Get user data from localStorage
-  const userData = JSON.parse(localStorage.getItem('user') || '{}')
+  const userData = authUser || {}
 
   const menuItems = [
     { path: '/doctor-dashboard', icon: LayoutDashboard, label: 'Dashboard' },

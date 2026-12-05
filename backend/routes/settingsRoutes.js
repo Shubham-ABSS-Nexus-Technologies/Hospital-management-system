@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const {
+  getPublicHospitalInfo,
   getSettings,
   updateSettings,
   updateHospitalInfo,
@@ -10,8 +11,11 @@ const {
 
 const { protect, authorize } = require('../middleware/auth');
 
-// All routes are protected and require Admin role
+// Protected for all authenticated users (for invoices/branding)
 router.use(protect);
+router.get('/public', getPublicHospitalInfo);
+
+// Admin-only routes
 router.use(authorize('Admin'));
 
 router.get('/', getSettings);

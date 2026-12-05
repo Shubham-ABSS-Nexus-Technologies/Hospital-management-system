@@ -179,7 +179,26 @@ const getActivityLogs = async (req, res) => {
   }
 };
 
+// @desc    Get public hospital branding info (for invoices/receipts)
+// @route   GET /api/settings/public
+// @access  Private (Any authenticated user)
+const getPublicHospitalInfo = async (req, res) => {
+  try {
+    let settings = await Settings.findOne().select('hospitalInfo');
+    if (!settings) {
+      settings = await Settings.create({});
+    }
+    res.json({
+      success: true,
+      data: settings.hospitalInfo || { name: 'Hospital Management System' }
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
 module.exports = {
+  getPublicHospitalInfo,
   getSettings,
   updateSettings,
   updateHospitalInfo,
