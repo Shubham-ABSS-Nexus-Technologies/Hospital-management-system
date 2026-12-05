@@ -16,7 +16,8 @@ import {
   Menu,
   X,
   LogOut,
-  Hospital
+  Hospital,
+  Building2
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import './AdminLayout.css'
@@ -31,6 +32,7 @@ const AdminLayout = () => {
     { path: '/admin/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
     { path: '/admin/users', icon: Users, label: 'User Management' },
     { path: '/admin/patients', icon: UserCheck, label: 'Patient Management' },
+    { path: '/admin/departments', icon: Building2, label: 'Departments' },
     { path: '/admin/appointments', icon: Calendar, label: 'Appointments' },
     { path: '/admin/pharmacy', icon: Pill, label: 'Pharmacy' },
     { path: '/admin/lab', icon: FlaskConical, label: 'Lab Management' },

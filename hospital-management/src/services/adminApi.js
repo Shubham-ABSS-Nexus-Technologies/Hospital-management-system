@@ -41,7 +41,13 @@ export const adminApi = {
 
   // Pharmacy & Billing
   getMedicines: (params) => api.get('/pharmacy/medicines', { params }),
-  getBills: (params) => api.get('/bills', { params })
+  getBills: (params) => api.get('/bills', { params }),
+
+  // Departments
+  getDepartments: () => api.get('/departments'),
+  createDepartment: (data) => api.post('/departments', data),
+  updateDepartment: (id, data) => api.put(`/departments/${id}`, data),
+  deleteDepartment: (id) => api.delete(`/departments/${id}`)
 };
 
 export default adminApi;
