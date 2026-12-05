@@ -14,16 +14,17 @@ import {
   X,
   LogOut
 } from 'lucide-react'
+import { useAuth } from '../context/AuthContext'
 import './Layout.css'
 
 const DoctorLayout = () => {
   const { sidebarOpen, toggleSidebar, closeSidebar, isMobile } = useSidebar()
   const location = useLocation()
   const navigate = useNavigate()
+  const { logout } = useAuth()
 
   const handleLogout = () => {
-    localStorage.removeItem('token')
-    localStorage.removeItem('user')
+    logout()
     navigate('/login')
   }
 

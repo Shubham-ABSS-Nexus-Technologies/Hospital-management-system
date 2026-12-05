@@ -1,5 +1,6 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
 import { authService } from '../services';
+import { clearApiCache } from '../services/api';
 import { getApiErrorMessage } from '../utils/apiErrors';
 import { initializeSocket, disconnectSocket } from '../services/socketService';
 
@@ -82,6 +83,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   const logout = () => {
+    clearApiCache();
     disconnectSocket();
     authService.logout();
     setUser(null);
