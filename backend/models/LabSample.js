@@ -62,8 +62,8 @@ const labSampleSchema = new mongoose.Schema({
   timestamps: true
 });
 
-// Auto-generate sample ID
-labSampleSchema.pre('save', function() {
+// Auto-generate sample ID before validation
+labSampleSchema.pre('validate', function() {
   if (!this.sampleId) {
     const date = new Date();
     const year = date.getFullYear().toString().slice(-2);

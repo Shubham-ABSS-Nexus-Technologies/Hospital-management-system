@@ -85,8 +85,8 @@ const billSchema = new mongoose.Schema({
   timestamps: true
 });
 
-// Auto-generate bill number
-billSchema.pre('save', async function() {
+// Auto-generate bill number and totals before validation
+billSchema.pre('validate', async function() {
   if (this.isNew) {
     const count = await mongoose.model('Bill').countDocuments();
     this.billNumber = `BILL-${Date.now()}-${(count + 1).toString().padStart(4, '0')}`;

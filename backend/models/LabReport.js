@@ -64,8 +64,8 @@ const labReportSchema = new mongoose.Schema({
   timestamps: true
 });
 
-// Auto-generate report ID
-labReportSchema.pre('save', function() {
+// Auto-generate report ID before validation
+labReportSchema.pre('validate', function() {
   if (!this.reportId) {
     const date = new Date();
     const year = date.getFullYear().toString().slice(-2);
