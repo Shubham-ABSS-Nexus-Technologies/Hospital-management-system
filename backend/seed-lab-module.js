@@ -149,7 +149,7 @@ const seedData = async () => {
       },
       {
         technician: labTech._id,
-        type: 'Critical Test',
+        type: 'Urgent Test',
         title: 'Critical Liver Function Test',
         message: `Critical priority Liver Function Test in progress for patient ${patients[3].name}`,
         relatedTest: labTests[3]._id,
