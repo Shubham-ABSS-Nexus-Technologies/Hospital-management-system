@@ -152,6 +152,10 @@ const PatientLogin = () => {
               ← Back to Home
             </button>
           </div>
+
+          <p style={{ textAlign: 'center', marginBlockStart: '14px', marginBlockEnd: 0, fontSize: '0.78rem', color: '#94a3b8', letterSpacing: '0.02em' }}>
+            Engineered by <strong style={{ color: '#64748b' }}>ABSS Nexus Technologies</strong>
+          </p>
         </div>
       </div>
     </div>

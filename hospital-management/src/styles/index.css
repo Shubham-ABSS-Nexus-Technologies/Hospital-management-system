@@ -40,23 +40,21 @@ button {
 
 /* Luxury Scrollbar */
 ::-webkit-scrollbar {
-  inline-size: 10px;
-  block-size: 10px;
+  inline-size: 6px;
+  block-size: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(135deg, #d4af37 0%, #f4df89 100%);
-  border-radius: 10px;
-  border: 2px solid rgba(255, 255, 255, 0.2);
+  background: rgba(148, 163, 184, 0.55);
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(135deg, #f4df89 0%, #d4af37 100%);
-  box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+  background: rgba(100, 116, 139, 0.8);
 }
 
 /* Utility classes */

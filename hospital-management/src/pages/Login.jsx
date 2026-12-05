@@ -419,9 +419,6 @@ const Login = () => {
               </button>
             </div>
             
-            <p style={{ marginTop: '15px', fontSize: '0.85rem', color: '#7f8c8d' }}>
-              <strong>Note:</strong> Run <code>npm run seed</code> in backend folder first!
-            </p>
           </div>
           
           <div style={{textAlign: 'center', marginBlockStart: '20px'}}>
@@ -429,17 +426,22 @@ const Login = () => {
               onClick={() => navigate('/patient-login')} 
               style={{
                 background: 'none',
-                border: '1px solid #3498db',
-                color: '#3498db',
+                border: '1px solid #2563eb',
+                color: '#2563eb',
                 padding: '10px 20px',
-                borderRadius: '6px',
+                borderRadius: '8px',
                 cursor: 'pointer',
-                fontSize: '0.9rem'
+                fontSize: '0.9rem',
+                fontWeight: 600
               }}
             >
               Patient Portal (Login / Register)
             </button>
           </div>
+
+          <p style={{ textAlign: 'center', marginBlockStart: '18px', marginBlockEnd: 0, fontSize: '0.78rem', color: '#94a3b8', letterSpacing: '0.02em' }}>
+            Engineered by <strong style={{ color: '#64748b' }}>ABSS Nexus Technologies</strong>
+          </p>
         </div>
       </div>
     </div>

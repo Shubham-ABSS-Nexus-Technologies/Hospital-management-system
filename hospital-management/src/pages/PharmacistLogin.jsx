@@ -112,7 +112,7 @@ const PharmacistLogin = () => {
             <Link
               to="/login"
               style={{
-                color: '#3498db',
+                color: '#2563eb',
                 textDecoration: 'none',
                 fontWeight: 600,
                 fontSize: '0.95rem'
@@ -120,6 +120,9 @@ const PharmacistLogin = () => {
             >
               ← Back to Main Login
             </Link>
+            <p style={{ marginBlockStart: '14px', marginBlockEnd: 0, fontSize: '0.78rem', color: '#94a3b8', letterSpacing: '0.02em' }}>
+              Engineered by <strong style={{ color: '#64748b' }}>ABSS Nexus Technologies</strong>
+            </p>
           </div>
         </div>
       </div>

@@ -181,7 +181,7 @@
 }
 
 .sidebar::-webkit-scrollbar-thumb {
-  background: linear-gradient(135deg, #d4af37, #f4df89);
+  background: rgba(148, 163, 184, 0.35);
   border-radius: 10px;
 }
 
