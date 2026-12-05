@@ -302,15 +302,65 @@ function AppRoutes() {
   )
 }
 
+class AppErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props)
+    this.state = { hasError: false }
+  }
+
+  static getDerivedStateFromError() {
+    return { hasError: true }
+  }
+
+  componentDidCatch(error) {
+    const msg = error?.message || ''
+    const isChunkError =
+      msg.includes('Failed to fetch dynamically imported module') ||
+      msg.includes('Importing a module script failed') ||
+      error?.name === 'ChunkLoadError'
+
+    if (isChunkError && !sessionStorage.getItem('chunk_reloaded')) {
+      sessionStorage.setItem('chunk_reloaded', '1')
+      window.location.reload()
+    }
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div style={{
+          display: 'flex', flexDirection: 'column', alignItems: 'center',
+          justifyContent: 'center', minHeight: '100vh', gap: '12px',
+          fontFamily: 'system-ui, sans-serif', color: '#0f172a'
+        }}>
+          <h2>Page update available</h2>
+          <button
+            onClick={() => window.location.reload()}
+            style={{
+              padding: '10px 18px', borderRadius: '8px', border: 'none',
+              background: '#2563eb', color: 'white', fontWeight: 600, cursor: 'pointer'
+            }}
+          >
+            Reload Page
+          </button>
+        </div>
+      )
+    }
+    return this.props.children
+  }
+}
+
 function App() {
   return (
-    <AuthProvider>
-      <Router>
-        <Suspense fallback={<PageLoader />}>
-          <AppRoutes />
-        </Suspense>
-      </Router>
-    </AuthProvider>
+    <AppErrorBoundary>
+      <AuthProvider>
+        <Router>
+          <Suspense fallback={<PageLoader />}>
+            <AppRoutes />
+          </Suspense>
+        </Router>
+      </AuthProvider>
+    </AppErrorBoundary>
   )
 }
 
